@@ -1,0 +1,13 @@
+[
+  {
+    "name": "java.lang.ProcessBuilderBeanInfo"
+  },
+  {
+    "name": "java.lang.ProcessBuilderCustomizer"
+  },
+  {
+    "name": "java.lang.ProcessBuilder",
+    "queryAllDeclaredConstructors": true,
+    "queryAllPublicMethods": true
+  }
+]

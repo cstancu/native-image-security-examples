@@ -1,0 +1,17 @@
+{
+  "reflection": [
+    {"type": "com.oracle.svm.core.code.CodeCacheManagerMXBean"},
+    {"type": "com.oracle.svm.core.code.CodeCachePoolMXBean$CodeAndDataPool"},
+    {"type": "com.oracle.svm.core.code.CodeCachePoolMXBean$NativeMetadataPool"},
+    {"type": "com.oracle.svm.core.genscavenge.CompleteGarbageCollectorMXBean"},
+    {"type": "com.oracle.svm.core.genscavenge.GenScavengeMemoryPoolMXBeans$EdenMemoryPoolMXBean"},
+    {"type": "com.oracle.svm.core.genscavenge.GenScavengeMemoryPoolMXBeans$OldGenerationMemoryPoolMXBean"},
+    {"type": "com.oracle.svm.core.genscavenge.GenScavengeMemoryPoolMXBeans$SurvivorMemoryPoolMXBean"},
+    {"type": "com.oracle.svm.core.genscavenge.HeapImplMemoryMXBean"},
+    {"type": "com.oracle.svm.core.genscavenge.IncrementalGarbageCollectorMXBean"},
+    {"type": "com.oracle.svm.core.jdk.management.SubstrateClassLoadingMXBean"},
+    {"type": "com.oracle.svm.core.jdk.management.SubstrateCompilationMXBean"},
+    {"type": "com.oracle.svm.core.jdk.management.SubstrateRuntimeMXBean"},
+    {"type": "com.oracle.svm.core.jdk.management.SubstrateThreadMXBean"}
+  ]
+}

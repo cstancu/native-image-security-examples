@@ -1,0 +1,40 @@
+{
+  "reflection": [
+    {
+      "type": "java.io.FileOutputStream"
+    },
+    {
+      "type": "investigation.ConnectionChain$Settings"
+    },
+    {
+      "type": "investigation.ConnectionChain$Request"
+    },
+    {
+      "type": "investigation.ConnectionChain$ExclusionsOnly"
+    },
+    {
+      "type": "investigation.ApprovedSocketFactory",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "java.lang.Boolean",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "getBoolean",
+          "parameterTypes": [
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "org.postgresql.PGProperty"
+    }
+  ]
+}

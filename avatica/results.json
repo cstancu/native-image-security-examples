@@ -1,0 +1,584 @@
+{
+  "date": "2026-12-17",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "distribution": "Oracle GraalVM 25.0.5.1+4.1",
+    "jdk": "25.0.5.1",
+    "lts": true,
+    "java": "java version \"25.0.5.1\" 2026-11-17 LTS\nJava(TM) SE Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nJava HotSpot(TM) 64-Bit Server VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01, mixed mode, sharing)\n",
+    "native_image": "native-image 25.0.5.1 2026-11-17\nGraalVM Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nSubstrate VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS, serial gc, compressed references)\n",
+    "gcc": "15.2.0",
+    "maven": "3.9.10",
+    "toolchain_source": "container-registry.oracle.com/graalvm/native-image:25.0.5.1-ol9-20261117",
+    "image_manifest_digest": "sha256:2e171b4a366c3a5a59b94ca9066d7da01530d47487a6132c776a690ca2f49934",
+    "jdk_release_sha256": "63fc4d87e187877b5e671172fe3622b8d32dd00afe54a816e48a40af86c2b4a6"
+  },
+  "java": "java version \"25.0.5.1\" 2026-11-17 LTS\nJava(TM) SE Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nJava HotSpot(TM) 64-Bit Server VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01, mixed mode, sharing)\n",
+  "native_image": "native-image 25.0.5.1 2026-11-17\nGraalVM Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nSubstrate VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS, serial gc, compressed references)\n",
+  "profile": "fixed-client/factory-omission",
+  "selected_processes": 11,
+  "ordinary_agent_collections": 1,
+  "native_builds": 3,
+  "source_sha256": "a0a420f364584d577fea5a3e6eb2b0d6198014ecbb314b5331fb5e3a5d07acfb",
+  "runner_sha256": "991be00a3f3a3f035eb3dc0f907a5ef048718d10a7809e0d80a6394ea6bd7600",
+  "dependencies": [
+    {
+      "file": "avatica-core-1.21.0.jar",
+      "sha256": "fbf1209e41e948745d359aa7b100348a7830065d395951c00d95417bf79cd040"
+    },
+    {
+      "file": "avatica-metrics-1.21.0.jar",
+      "sha256": "21a3f2be40eabe6a7f3c6aebbaf70e38b483979cb1ac1a8072be868bc7b3715a"
+    },
+    {
+      "file": "commons-codec-1.15.jar",
+      "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63"
+    },
+    {
+      "file": "commons-collections-3.2.2.jar",
+      "sha256": "eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8"
+    },
+    {
+      "file": "commons-configuration-1.10.jar",
+      "sha256": "95d4e6711e88ce78992c82c25bc03c8df9ecf5a357f0de0bec72a26db3399374"
+    },
+    {
+      "file": "commons-lang-2.6.jar",
+      "sha256": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c"
+    },
+    {
+      "file": "commons-logging-1.1.1.jar",
+      "sha256": "ce6f913cad1f0db3aad70186d65c5bc7ffcc9a99e3fe8e0b137312819f7c362f"
+    },
+    {
+      "file": "httpclient5-5.1.3.jar",
+      "sha256": "28c759254f4e35319e078bb6ffea75676608dc12cb243b24fb3c8732522977fe"
+    },
+    {
+      "file": "httpcore5-5.1.3.jar",
+      "sha256": "f2bf2f2c7772169c9e30699719667ad30f9b46c4e9d7841907deb2d12d9923fe"
+    },
+    {
+      "file": "httpcore5-h2-5.1.3.jar",
+      "sha256": "d0e78ba15aa8ebe77982b660ac4b09a95d6e035dbdbea762577dc1c8e2935807"
+    },
+    {
+      "file": "jackson-annotations-2.10.0.jar",
+      "sha256": "77a0846219774a8269bc1b38cc00294908d34e77f8a9da34d97673982f75853d"
+    },
+    {
+      "file": "jackson-core-2.10.0.jar",
+      "sha256": "69e7695b1e40834fa1242fc328a4010607911ced3706ab79abc769d451197513"
+    },
+    {
+      "file": "jackson-databind-2.10.0.jar",
+      "sha256": "8e6c566c67fc61a96c5dfc4a71d430f2565765778ec9a6ef216c5460a9911b60"
+    },
+    {
+      "file": "protobuf-java-3.17.1.jar",
+      "sha256": "9dcfc5c0b38326660d407375757c685dcd5883d67e06ed770bfc7966c12697dc"
+    },
+    {
+      "file": "slf4j-api-1.7.25.jar",
+      "sha256": "18c4a0095d5c1da6b817592e767bb23d29dd2f560ad74df75ff3961dbde25b79"
+    }
+  ],
+  "dependency_lock_sha256": "ba3767d3f48fb92764ef24449946c830b179a544046c48553c4e5b5a1d195c5d",
+  "observations": [
+    {
+      "name": "hotspot-1.21.0-ordinary",
+      "version": "1.21.0",
+      "policy": "hotspot",
+      "mode": "ordinary",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "hotspot-1.21.0-probe",
+      "version": "1.21.0",
+      "policy": "hotspot",
+      "mode": "probe",
+      "disclosed_owned_file": true,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/probe.xml"
+        },
+        {
+          "method": "GET",
+          "path": "/probe.dtd"
+        },
+        {
+          "method": "GET",
+          "path": "/capture?value=${OWNED_CANARY}"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nSELECTED_ERROR=java.lang.reflect.InvocationTargetException:null\nSELECTED_ERROR=java.lang.RuntimeException:Failed to construct AvaticaHttpClient implementation org.apache.commons.configuration.XMLConfiguration\nSELECTED_ERROR=java.lang.ClassCastException:Cannot cast org.apache.commons.configuration.XMLConfiguration to org.apache.calcite.avatica.remote.AvaticaHttpClient\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "hotspot-1.22.0-ordinary",
+      "version": "1.22.0",
+      "policy": "hotspot",
+      "mode": "ordinary",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "hotspot-1.22.0-probe",
+      "version": "1.22.0",
+      "policy": "hotspot",
+      "mode": "probe",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nSELECTED_ERROR=java.lang.reflect.InvocationTargetException:null\nSELECTED_ERROR=java.lang.RuntimeException:Failed to construct AvaticaHttpClient implementation org.apache.commons.configuration.XMLConfiguration\nSELECTED_ERROR=java.lang.ClassCastException:class org.apache.commons.configuration.XMLConfiguration\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "hotspot-jaxp-hardened",
+      "version": "1.21.0",
+      "policy": "hotspot",
+      "mode": "probe",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/probe.xml"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\n[Fatal Error] probe.xml:1:60: External DTD: Failed to read external DTD 'probe.dtd', because 'http' access is not allowed due to restriction set by the accessExternalDTD property.\nSELECTED_ERROR=java.lang.reflect.InvocationTargetException:null\nSELECTED_ERROR=java.lang.RuntimeException:Failed to construct AvaticaHttpClient implementation org.apache.commons.configuration.XMLConfiguration\nSELECTED_ERROR=java.lang.reflect.InvocationTargetException:null\nSELECTED_ERROR=org.apache.commons.configuration.ConfigurationException:Error parsing http://127.0.0.1:36553/probe.xml\nSELECTED_ERROR=org.xml.sax.SAXParseException:External DTD: Failed to read external DTD 'probe.dtd', because 'http' access is not allowed due to restriction set by the accessExternalDTD property.\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "ordinary-agent",
+      "version": "1.21.0",
+      "policy": "hotspot",
+      "mode": "ordinary",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "native-1.21.0-restricted-ordinary",
+      "version": "1.21.0",
+      "policy": "restricted",
+      "mode": "ordinary",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "native-1.21.0-restricted-probe",
+      "version": "1.21.0",
+      "policy": "restricted",
+      "mode": "probe",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nSELECTED_ERROR=java.lang.ClassNotFoundException:org.apache.calcite.avatica.remote.AvaticaHttpClientFactoryImpl\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "native-1.21.0-diagnostic-ordinary",
+      "version": "1.21.0",
+      "policy": "diagnostic",
+      "mode": "ordinary",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "native-1.21.0-diagnostic-probe",
+      "version": "1.21.0",
+      "policy": "diagnostic",
+      "mode": "probe",
+      "disclosed_owned_file": true,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/probe.xml"
+        },
+        {
+          "method": "GET",
+          "path": "/probe.dtd"
+        },
+        {
+          "method": "GET",
+          "path": "/capture?value=${OWNED_CANARY}"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nSELECTED_ERROR=java.lang.reflect.InvocationTargetException:null\nSELECTED_ERROR=java.lang.RuntimeException:Failed to construct AvaticaHttpClient implementation org.apache.commons.configuration.XMLConfiguration\nSELECTED_ERROR=java.lang.ClassCastException:org.apache.commons.configuration.XMLConfiguration cannot be cast to org.apache.calcite.avatica.remote.AvaticaHttpClient\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "native-1.22.0-diagnostic-ordinary",
+      "version": "1.22.0",
+      "policy": "diagnostic",
+      "mode": "ordinary",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nORDINARY_CONTROLS=PASS\n"
+    },
+    {
+      "name": "native-1.22.0-diagnostic-probe",
+      "version": "1.22.0",
+      "policy": "diagnostic",
+      "mode": "probe",
+      "disclosed_owned_file": false,
+      "owned_file_unchanged": true,
+      "ordinary_control_batches_passed": 2,
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        },
+        {
+          "method": "GET",
+          "path": "/ordinary.xml"
+        },
+        {
+          "method": "POST",
+          "path": "/echo",
+          "body": "ordinary-message"
+        }
+      ],
+      "exit": 0,
+      "output": "SLF4J: Failed to load class \"org.slf4j.impl.StaticLoggerBinder\".\nSLF4J: Defaulting to no-operation (NOP) logger implementation\nSLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.\nORDINARY_CONTROLS=PASS\nSELECTED_ERROR=java.lang.reflect.InvocationTargetException:null\nSELECTED_ERROR=java.lang.RuntimeException:Failed to construct AvaticaHttpClient implementation org.apache.commons.configuration.XMLConfiguration\nSELECTED_ERROR=java.lang.ClassCastException:class org.apache.commons.configuration.XMLConfiguration\nORDINARY_CONTROLS=PASS\n"
+    }
+  ],
+  "builds": [
+    {
+      "name": "native-1.21.0-restricted",
+      "version": "1.21.0",
+      "policy": "restricted",
+      "sha256": "19f9829a71c8d351e0c18505d64de96eb5eb09ef77bd13512d6b3054f6238a6b"
+    },
+    {
+      "name": "native-1.21.0-diagnostic",
+      "version": "1.21.0",
+      "policy": "diagnostic",
+      "sha256": "5a5aa568da0be71a078f4214fda678664a766f15e5f7a249c629744753ca7bed"
+    },
+    {
+      "name": "native-1.22.0-diagnostic",
+      "version": "1.22.0",
+      "policy": "diagnostic",
+      "sha256": "0625159be1bd8cf2ff736eb985fe874b3fe8163417235a346d9af5f81bb19c4f"
+    }
+  ],
+  "analysis": [
+    {
+      "build": "native-1.21.0-restricted",
+      "binary_sha256": "19f9829a71c8d351e0c18505d64de96eb5eb09ef77bd13512d6b3054f6238a6b",
+      "reports": [
+        {
+          "name": "universe_analysis_20261217_224637.txt",
+          "sha256": "bac13aad0dcbf81f54b7e3518fc123db9e8136e8a481ff577c8030b770673328",
+          "factory_present": false,
+          "xml_present": true
+        },
+        {
+          "name": "universe_compilation_20261217_224702.txt",
+          "sha256": "a20525280ef3402162b893dd1f6d2955f0d59362c6785950d1004603a9297718",
+          "factory_present": false,
+          "xml_present": true
+        },
+        {
+          "name": "used_classes_probe_20261217_224635.txt",
+          "sha256": "51ba86cd54ba3788858280743fc90fb7bc1a217c7c8d0c05ee8e9cb2e98e5256",
+          "factory_present": false,
+          "xml_present": true
+        }
+      ]
+    },
+    {
+      "build": "native-1.21.0-diagnostic",
+      "binary_sha256": "5a5aa568da0be71a078f4214fda678664a766f15e5f7a249c629744753ca7bed",
+      "reports": [
+        {
+          "name": "universe_analysis_20261217_224724.txt",
+          "sha256": "4dadd1bcea204334e4db0579c96aa64df43f96bb65842aaad5538cddf47774c5",
+          "factory_present": true,
+          "xml_present": true
+        },
+        {
+          "name": "universe_compilation_20261217_224745.txt",
+          "sha256": "c425b99f7be467fa927b3e46652992416667ee1b7f07c07bb30f432096ff5688",
+          "factory_present": true,
+          "xml_present": true
+        },
+        {
+          "name": "used_classes_probe_20261217_224722.txt",
+          "sha256": "d9f91aa297788e298cce5aa10806b288587b8707d9c37c0ac11b8cf3725a79a4",
+          "factory_present": true,
+          "xml_present": true
+        }
+      ]
+    },
+    {
+      "build": "native-1.22.0-diagnostic",
+      "binary_sha256": "0625159be1bd8cf2ff736eb985fe874b3fe8163417235a346d9af5f81bb19c4f",
+      "reports": [
+        {
+          "name": "universe_analysis_20261217_224800.txt",
+          "sha256": "ca04d7a494b081dbea29cbb509360b5fd765942c554fb878a590f3ff34921471",
+          "factory_present": true,
+          "xml_present": true
+        },
+        {
+          "name": "universe_compilation_20261217_224820.txt",
+          "sha256": "ce82c8944c583eb9c4f5ce299a2baeb77d39e6d45b05d5b57df31c8774911965",
+          "factory_present": true,
+          "xml_present": true
+        },
+        {
+          "name": "used_classes_probe_20261217_224758.txt",
+          "sha256": "01fb5ea41deeea063a6a9ff1f88ca8b419eb99fff3e2bf5c81eb9407403605e8",
+          "factory_present": true,
+          "xml_present": true
+        }
+      ]
+    }
+  ]
+}

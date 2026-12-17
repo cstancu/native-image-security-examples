@@ -1,0 +1,1083 @@
+{
+  "date": "2026-12-17",
+  "request_field": "settings",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "distribution": "Oracle GraalVM 25.0.5.1+4.1",
+    "jdk": "25.0.5.1",
+    "lts": true,
+    "java": "java version \"25.0.5.1\" 2026-11-17 LTS\nJava(TM) SE Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nJava HotSpot(TM) 64-Bit Server VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01, mixed mode, sharing)\n",
+    "native_image": "native-image 25.0.5.1 2026-11-17\nGraalVM Runtime Environment Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS-jvmci-b01)\nSubstrate VM Oracle GraalVM 25.0.5.1+4.1 (build 25.0.5.1+4-LTS, serial gc, compressed references)\n",
+    "gcc": "15.2.0",
+    "maven": "3.9.10",
+    "toolchain_source": "container-registry.oracle.com/graalvm/native-image:25.0.5.1-ol9-20261117",
+    "image_manifest_digest": "sha256:2e171b4a366c3a5a59b94ca9066d7da01530d47487a6132c776a690ca2f49934",
+    "jdk_release_sha256": "63fc4d87e187877b5e671172fe3622b8d32dd00afe54a816e48a40af86c2b4a6"
+  },
+  "processes": 48,
+  "native_builds": 8,
+  "runner_sha256": "b2b0efab330765700cb617ef80dff46d5b63bed4ea46da7979075a50e7e30903",
+  "variants": {
+    "affected": {
+      "jackson_databind": "2.18.3",
+      "postgresql": "42.3.1",
+      "sources": {
+        "src/investigation/ConnectionChain.java": "78d47c2d239e9b022f0112031874cc51da2df7fc02fb2b6432cf2bcf7da2c34e",
+        "src/investigation/ApprovedSocketFactory.java": "c14d19a15763dba71765a31a4408e4ce1a5840a0ffb2b4ae492029429f186c3d"
+      },
+      "inputs": {
+        "probe.json": "cefff71ec22f10dcb3d5a452e45f708fb9c693324d51ce16c6189b218377609a",
+        "normal.json": "67257a203603c26cba6b521e9d5770c6f2db722308e357698cb4dec7eb401b7d"
+      },
+      "ordinary_metadata_sha256": "1eb576e19ae4b37345ba88734e19ff7868646b58d64f7d2a1a8cf0839b6c2a25",
+      "dependencies": {
+        "checker-qual-3.5.0.jar": "729990b3f18a95606fc2573836b6958bcdb44cb52bfbd1b7aa9c339cff35a5a4",
+        "jackson-annotations-2.18.3.jar": "8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931",
+        "jackson-core-2.18.3.jar": "056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9",
+        "jackson-databind-2.18.3.jar": "510bdda75a7a6186c5bf33b851239488a1450906ae5757121f2e1cc48a7e108f",
+        "postgresql-42.3.1.jar": "8370570857da86eb4a76dd3d8505d34bac0c18186741fa83a6820a10fa441cb4"
+      },
+      "compiled_classes": {
+        "investigation/ApprovedSocketFactory.class": "f210c9370415ecc9a8d683038d789887ffa73d2b753c4ef4858855d9e1b57fa9",
+        "investigation/ConnectionChain$ExclusionsOnly.class": "059d48d85ea4c05424bf1e60acddaec64417ee01016e2130296ca5fa9ee28513",
+        "investigation/ConnectionChain$Request.class": "e4245d6bf7f0bbc3c68740c772cbaee26fae38f7c3af7993ac8305ef3584f48c",
+        "investigation/ConnectionChain$Settings.class": "f051b9590983ce77eec37a9e540e562633ffe989637e5c5ee7bfb61153eda4cf",
+        "investigation/ConnectionChain.class": "baa0badfd655ce58e34fdcb4a676b8ae063c99695942a0fb360d553f996e7c00"
+      },
+      "builds": {
+        "restricted": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx3g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:IncludeResourceBundles=org.postgresql.translation.messages",
+            "-H:ConfigurationFileDirectories=${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/restricted.json",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/checker-qual-3.5.0.jar:${OUTPUT}/affected/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/affected/lib/jackson-core-2.18.3.jar:${OUTPUT}/affected/lib/jackson-databind-2.18.3.jar:${OUTPUT}/affected/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "${OUTPUT}/affected/native-restricted"
+          ],
+          "exit": 0,
+          "metadata_sha256": "81f752a4562cd0003a43fcc321bd4c060acb6f433b264687bb4cb56c2890ae32",
+          "binary_sha256": "aef6c940cb46766b29fa92ee86dd2350c4c9f0a5f18d75faf4402095784198fa"
+        },
+        "registered-constructor": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx3g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:IncludeResourceBundles=org.postgresql.translation.messages",
+            "-H:ConfigurationFileDirectories=${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/registered-constructor.json",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/checker-qual-3.5.0.jar:${OUTPUT}/affected/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/affected/lib/jackson-core-2.18.3.jar:${OUTPUT}/affected/lib/jackson-databind-2.18.3.jar:${OUTPUT}/affected/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "${OUTPUT}/affected/native-registered-constructor"
+          ],
+          "exit": 0,
+          "metadata_sha256": "d72746f16d72bdaa7625fa54493c64387fbc389dcc5e781da5f0858115a20660",
+          "binary_sha256": "71952048595764e7458b21c01c26e68558dca1922648a84bd4d1dd710a3f4dc1"
+        }
+      },
+      "runs": {
+        "hotspot-normal": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/checker-qual-3.5.0.jar:${OUTPUT}/affected/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/affected/lib/jackson-core-2.18.3.jar:${OUTPUT}/affected/lib/jackson-databind-2.18.3.jar:${OUTPUT}/affected/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/affected/hotspot-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-baseline": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/checker-qual-3.5.0.jar:${OUTPUT}/affected/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/affected/lib/jackson-core-2.18.3.jar:${OUTPUT}/affected/lib/jackson-databind-2.18.3.jar:${OUTPUT}/affected/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/hotspot-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-bind-only": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/checker-qual-3.5.0.jar:${OUTPUT}/affected/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/affected/lib/jackson-core-2.18.3.jar:${OUTPUT}/affected/lib/jackson-databind-2.18.3.jar:${OUTPUT}/affected/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/hotspot-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-attack": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/affected/classes:${OUTPUT}/affected/lib/checker-qual-3.5.0.jar:${OUTPUT}/affected/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/affected/lib/jackson-core-2.18.3.jar:${OUTPUT}/affected/lib/jackson-databind-2.18.3.jar:${OUTPUT}/affected/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/hotspot-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nFAILURE=org.postgresql.util.PSQLException:The SocketFactory class provided java.io.FileOutputStream could not be instantiated.\nFAILURE=java.lang.ClassCastException:class java.io.FileOutputStream cannot be cast to class javax.net.SocketFactory (java.io.FileOutputStream and javax.net.SocketFactory are in module java.base of loader 'bootstrap')\nCANARY_BYTES=0\nCANARY_INTACT=false\nFAULT=true\n",
+          "canary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-normal": {
+          "command": [
+            "${OUTPUT}/affected/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/affected/restricted-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-baseline": {
+          "command": [
+            "${OUTPUT}/affected/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/restricted-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-bind-only": {
+          "command": [
+            "${OUTPUT}/affected/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/restricted-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-attack": {
+          "command": [
+            "${OUTPUT}/affected/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/restricted-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nFAILURE=org.graalvm.nativeimage.MissingReflectionRegistrationError:Cannot reflectively invoke constructor 'public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException'. To allow this operation, add the following to the 'reflection' section of 'reachability-metadata.json' and rebuild the native image:\n\n  {\n    \"type\": \"java.io.FileOutputStream\",\n    \"methods\": [\n      {\n        \"name\": \"<init>\",\n        \"parameterTypes\": [\n          \"java.lang.String\"\n        ]\n      }\n    ]\n  }\n\nThe 'reachability-metadata.json' file should be located in 'META-INF/native-image/<group-id>/<artifact-id>/' of your project. For further help, see https://www.graalvm.org/latest/reference-manual/native-image/metadata/#reflection\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-normal": {
+          "command": [
+            "${OUTPUT}/affected/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/affected/registered-constructor-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-baseline": {
+          "command": [
+            "${OUTPUT}/affected/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/registered-constructor-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-bind-only": {
+          "command": [
+            "${OUTPUT}/affected/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/registered-constructor-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-attack": {
+          "command": [
+            "${OUTPUT}/affected/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/affected/registered-constructor-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nFAILURE=org.postgresql.util.PSQLException:The SocketFactory class provided java.io.FileOutputStream could not be instantiated.\nFAILURE=java.lang.ClassCastException:java.io.FileOutputStream cannot be cast to javax.net.SocketFactory\nCANARY_BYTES=0\nCANARY_INTACT=false\nFAULT=true\n",
+          "canary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        }
+      }
+    },
+    "jackson-fixed": {
+      "jackson_databind": "2.18.9",
+      "postgresql": "42.3.1",
+      "sources": {
+        "src/investigation/ConnectionChain.java": "78d47c2d239e9b022f0112031874cc51da2df7fc02fb2b6432cf2bcf7da2c34e",
+        "src/investigation/ApprovedSocketFactory.java": "c14d19a15763dba71765a31a4408e4ce1a5840a0ffb2b4ae492029429f186c3d"
+      },
+      "inputs": {
+        "probe.json": "cefff71ec22f10dcb3d5a452e45f708fb9c693324d51ce16c6189b218377609a",
+        "normal.json": "67257a203603c26cba6b521e9d5770c6f2db722308e357698cb4dec7eb401b7d"
+      },
+      "ordinary_metadata_sha256": "1eb576e19ae4b37345ba88734e19ff7868646b58d64f7d2a1a8cf0839b6c2a25",
+      "dependencies": {
+        "checker-qual-3.5.0.jar": "729990b3f18a95606fc2573836b6958bcdb44cb52bfbd1b7aa9c339cff35a5a4",
+        "jackson-annotations-2.18.3.jar": "8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931",
+        "jackson-core-2.18.3.jar": "056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9",
+        "jackson-databind-2.18.9.jar": "71595a3f7ff58344ec0496a9f9ec9f623ef7b85b45402d88f1ca261f1bc4b42c",
+        "postgresql-42.3.1.jar": "8370570857da86eb4a76dd3d8505d34bac0c18186741fa83a6820a10fa441cb4"
+      },
+      "compiled_classes": {
+        "investigation/ApprovedSocketFactory.class": "f210c9370415ecc9a8d683038d789887ffa73d2b753c4ef4858855d9e1b57fa9",
+        "investigation/ConnectionChain$ExclusionsOnly.class": "059d48d85ea4c05424bf1e60acddaec64417ee01016e2130296ca5fa9ee28513",
+        "investigation/ConnectionChain$Request.class": "e4245d6bf7f0bbc3c68740c772cbaee26fae38f7c3af7993ac8305ef3584f48c",
+        "investigation/ConnectionChain$Settings.class": "f051b9590983ce77eec37a9e540e562633ffe989637e5c5ee7bfb61153eda4cf",
+        "investigation/ConnectionChain.class": "baa0badfd655ce58e34fdcb4a676b8ae063c99695942a0fb360d553f996e7c00"
+      },
+      "builds": {
+        "restricted": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx3g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:IncludeResourceBundles=org.postgresql.translation.messages",
+            "-H:ConfigurationFileDirectories=${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/restricted.json",
+            "-cp",
+            "${OUTPUT}/jackson-fixed/classes:${OUTPUT}/jackson-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jackson-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/jackson-fixed/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "${OUTPUT}/jackson-fixed/native-restricted"
+          ],
+          "exit": 0,
+          "metadata_sha256": "81f752a4562cd0003a43fcc321bd4c060acb6f433b264687bb4cb56c2890ae32",
+          "binary_sha256": "4bb0ec521f29085dbb2b9dad674fa05c7dc7079ec952fb2b94f694ff7a7a9be3"
+        },
+        "registered-constructor": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx3g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:IncludeResourceBundles=org.postgresql.translation.messages",
+            "-H:ConfigurationFileDirectories=${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/registered-constructor.json",
+            "-cp",
+            "${OUTPUT}/jackson-fixed/classes:${OUTPUT}/jackson-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jackson-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/jackson-fixed/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "${OUTPUT}/jackson-fixed/native-registered-constructor"
+          ],
+          "exit": 0,
+          "metadata_sha256": "d72746f16d72bdaa7625fa54493c64387fbc389dcc5e781da5f0858115a20660",
+          "binary_sha256": "c714a8b5ce9e90f09d6abdf5bb4173a650e479af9f6661fcb38500a188add09c"
+        }
+      },
+      "runs": {
+        "hotspot-normal": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/jackson-fixed/classes:${OUTPUT}/jackson-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jackson-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/jackson-fixed/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/jackson-fixed/hotspot-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-baseline": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/jackson-fixed/classes:${OUTPUT}/jackson-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jackson-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/jackson-fixed/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/hotspot-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-bind-only": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/jackson-fixed/classes:${OUTPUT}/jackson-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jackson-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/jackson-fixed/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/hotspot-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-attack": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/jackson-fixed/classes:${OUTPUT}/jackson-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jackson-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jackson-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/jackson-fixed/lib/postgresql-42.3.1.jar",
+            "investigation.ConnectionChain",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/hotspot-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-normal": {
+          "command": [
+            "${OUTPUT}/jackson-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/jackson-fixed/restricted-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-baseline": {
+          "command": [
+            "${OUTPUT}/jackson-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/restricted-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-bind-only": {
+          "command": [
+            "${OUTPUT}/jackson-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/restricted-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-attack": {
+          "command": [
+            "${OUTPUT}/jackson-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/restricted-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-normal": {
+          "command": [
+            "${OUTPUT}/jackson-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/jackson-fixed/registered-constructor-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-baseline": {
+          "command": [
+            "${OUTPUT}/jackson-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/registered-constructor-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-bind-only": {
+          "command": [
+            "${OUTPUT}/jackson-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/registered-constructor-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-attack": {
+          "command": [
+            "${OUTPUT}/jackson-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jackson-fixed/registered-constructor-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        }
+      }
+    },
+    "jdbc-fixed": {
+      "jackson_databind": "2.18.3",
+      "postgresql": "42.3.2",
+      "sources": {
+        "src/investigation/ConnectionChain.java": "78d47c2d239e9b022f0112031874cc51da2df7fc02fb2b6432cf2bcf7da2c34e",
+        "src/investigation/ApprovedSocketFactory.java": "c14d19a15763dba71765a31a4408e4ce1a5840a0ffb2b4ae492029429f186c3d"
+      },
+      "inputs": {
+        "probe.json": "cefff71ec22f10dcb3d5a452e45f708fb9c693324d51ce16c6189b218377609a",
+        "normal.json": "67257a203603c26cba6b521e9d5770c6f2db722308e357698cb4dec7eb401b7d"
+      },
+      "ordinary_metadata_sha256": "1eb576e19ae4b37345ba88734e19ff7868646b58d64f7d2a1a8cf0839b6c2a25",
+      "dependencies": {
+        "checker-qual-3.5.0.jar": "729990b3f18a95606fc2573836b6958bcdb44cb52bfbd1b7aa9c339cff35a5a4",
+        "jackson-annotations-2.18.3.jar": "8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931",
+        "jackson-core-2.18.3.jar": "056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9",
+        "jackson-databind-2.18.3.jar": "510bdda75a7a6186c5bf33b851239488a1450906ae5757121f2e1cc48a7e108f",
+        "postgresql-42.3.2.jar": "b9013e092d4a6dae404b9b2eaeaaec82e7583dd450911fdc1e436a5aa62a25cf"
+      },
+      "compiled_classes": {
+        "investigation/ApprovedSocketFactory.class": "f210c9370415ecc9a8d683038d789887ffa73d2b753c4ef4858855d9e1b57fa9",
+        "investigation/ConnectionChain$ExclusionsOnly.class": "059d48d85ea4c05424bf1e60acddaec64417ee01016e2130296ca5fa9ee28513",
+        "investigation/ConnectionChain$Request.class": "e4245d6bf7f0bbc3c68740c772cbaee26fae38f7c3af7993ac8305ef3584f48c",
+        "investigation/ConnectionChain$Settings.class": "f051b9590983ce77eec37a9e540e562633ffe989637e5c5ee7bfb61153eda4cf",
+        "investigation/ConnectionChain.class": "baa0badfd655ce58e34fdcb4a676b8ae063c99695942a0fb360d553f996e7c00"
+      },
+      "builds": {
+        "restricted": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx3g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:IncludeResourceBundles=org.postgresql.translation.messages",
+            "-H:ConfigurationFileDirectories=${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/restricted.json",
+            "-cp",
+            "${OUTPUT}/jdbc-fixed/classes:${OUTPUT}/jdbc-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jdbc-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-databind-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "${OUTPUT}/jdbc-fixed/native-restricted"
+          ],
+          "exit": 0,
+          "metadata_sha256": "81f752a4562cd0003a43fcc321bd4c060acb6f433b264687bb4cb56c2890ae32",
+          "binary_sha256": "1b5cd1c6b768eace058dadb4cdce4e05db3ae11bc662a8c8c73020d23411eb46"
+        },
+        "registered-constructor": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx3g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:IncludeResourceBundles=org.postgresql.translation.messages",
+            "-H:ConfigurationFileDirectories=${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/registered-constructor.json",
+            "-cp",
+            "${OUTPUT}/jdbc-fixed/classes:${OUTPUT}/jdbc-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jdbc-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-databind-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "${OUTPUT}/jdbc-fixed/native-registered-constructor"
+          ],
+          "exit": 0,
+          "metadata_sha256": "d72746f16d72bdaa7625fa54493c64387fbc389dcc5e781da5f0858115a20660",
+          "binary_sha256": "e2152f12a0f26fb4302511a82c3d8e2c4d41658ed8e42da7461c28d33cad684c"
+        }
+      },
+      "runs": {
+        "hotspot-normal": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/jdbc-fixed/classes:${OUTPUT}/jdbc-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jdbc-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-databind-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/jdbc-fixed/hotspot-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-baseline": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/jdbc-fixed/classes:${OUTPUT}/jdbc-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jdbc-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-databind-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/hotspot-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-bind-only": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/jdbc-fixed/classes:${OUTPUT}/jdbc-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jdbc-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-databind-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/hotspot-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-attack": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/jdbc-fixed/classes:${OUTPUT}/jdbc-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/jdbc-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/jackson-databind-2.18.3.jar:${OUTPUT}/jdbc-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/hotspot-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nFAILURE=org.postgresql.util.PSQLException:The SocketFactory class provided java.io.FileOutputStream could not be instantiated.\nFAILURE=java.lang.ClassCastException:class java.io.FileOutputStream\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-normal": {
+          "command": [
+            "${OUTPUT}/jdbc-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/jdbc-fixed/restricted-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-baseline": {
+          "command": [
+            "${OUTPUT}/jdbc-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/restricted-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-bind-only": {
+          "command": [
+            "${OUTPUT}/jdbc-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/restricted-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-attack": {
+          "command": [
+            "${OUTPUT}/jdbc-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/restricted-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nFAILURE=org.postgresql.util.PSQLException:The SocketFactory class provided java.io.FileOutputStream could not be instantiated.\nFAILURE=java.lang.ClassCastException:class java.io.FileOutputStream\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-normal": {
+          "command": [
+            "${OUTPUT}/jdbc-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/jdbc-fixed/registered-constructor-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-baseline": {
+          "command": [
+            "${OUTPUT}/jdbc-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/registered-constructor-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-bind-only": {
+          "command": [
+            "${OUTPUT}/jdbc-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/registered-constructor-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-attack": {
+          "command": [
+            "${OUTPUT}/jdbc-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/jdbc-fixed/registered-constructor-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=true\nAPPROVED_FACTORY=false\nFAILURE=org.postgresql.util.PSQLException:The SocketFactory class provided java.io.FileOutputStream could not be instantiated.\nFAILURE=java.lang.ClassCastException:class java.io.FileOutputStream\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        }
+      }
+    },
+    "both-fixed": {
+      "jackson_databind": "2.18.9",
+      "postgresql": "42.3.2",
+      "sources": {
+        "src/investigation/ConnectionChain.java": "78d47c2d239e9b022f0112031874cc51da2df7fc02fb2b6432cf2bcf7da2c34e",
+        "src/investigation/ApprovedSocketFactory.java": "c14d19a15763dba71765a31a4408e4ce1a5840a0ffb2b4ae492029429f186c3d"
+      },
+      "inputs": {
+        "probe.json": "cefff71ec22f10dcb3d5a452e45f708fb9c693324d51ce16c6189b218377609a",
+        "normal.json": "67257a203603c26cba6b521e9d5770c6f2db722308e357698cb4dec7eb401b7d"
+      },
+      "ordinary_metadata_sha256": "1eb576e19ae4b37345ba88734e19ff7868646b58d64f7d2a1a8cf0839b6c2a25",
+      "dependencies": {
+        "checker-qual-3.5.0.jar": "729990b3f18a95606fc2573836b6958bcdb44cb52bfbd1b7aa9c339cff35a5a4",
+        "jackson-annotations-2.18.3.jar": "8aa5740d80b5a5025508b41bbadbaa1fb3772267c628b2e30681a4f45f8b8931",
+        "jackson-core-2.18.3.jar": "056bc4d3e5e53ce821450fa97b3f9e0f8dde125cf6da6884353bb1f09582e1d9",
+        "jackson-databind-2.18.9.jar": "71595a3f7ff58344ec0496a9f9ec9f623ef7b85b45402d88f1ca261f1bc4b42c",
+        "postgresql-42.3.2.jar": "b9013e092d4a6dae404b9b2eaeaaec82e7583dd450911fdc1e436a5aa62a25cf"
+      },
+      "compiled_classes": {
+        "investigation/ApprovedSocketFactory.class": "f210c9370415ecc9a8d683038d789887ffa73d2b753c4ef4858855d9e1b57fa9",
+        "investigation/ConnectionChain$ExclusionsOnly.class": "059d48d85ea4c05424bf1e60acddaec64417ee01016e2130296ca5fa9ee28513",
+        "investigation/ConnectionChain$Request.class": "e4245d6bf7f0bbc3c68740c772cbaee26fae38f7c3af7993ac8305ef3584f48c",
+        "investigation/ConnectionChain$Settings.class": "f051b9590983ce77eec37a9e540e562633ffe989637e5c5ee7bfb61153eda4cf",
+        "investigation/ConnectionChain.class": "baa0badfd655ce58e34fdcb4a676b8ae063c99695942a0fb360d553f996e7c00"
+      },
+      "builds": {
+        "restricted": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx3g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:IncludeResourceBundles=org.postgresql.translation.messages",
+            "-H:ConfigurationFileDirectories=${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/restricted.json",
+            "-cp",
+            "${OUTPUT}/both-fixed/classes:${OUTPUT}/both-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/both-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/both-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "${OUTPUT}/both-fixed/native-restricted"
+          ],
+          "exit": 0,
+          "metadata_sha256": "81f752a4562cd0003a43fcc321bd4c060acb6f433b264687bb4cb56c2890ae32",
+          "binary_sha256": "a75a5c145fe2832d32177068868ce6071293e357d066d236435c8e6df88d2507"
+        },
+        "registered-constructor": {
+          "command": [
+            "${JAVA_HOME}/bin/native-image",
+            "-O0",
+            "-march=compatibility",
+            "--parallelism=2",
+            "-J-Xmx3g",
+            "--no-fallback",
+            "--exact-reachability-metadata",
+            "-H:+PrintAnalysisCallTree",
+            "-H:PrintAnalysisCallTreeType=CSV",
+            "-H:IncludeResourceBundles=org.postgresql.translation.messages",
+            "-H:ConfigurationFileDirectories=${FIXTURE}/metadata/ordinary",
+            "-H:ReflectionConfigurationFiles=${FIXTURE}/metadata/registered-constructor.json",
+            "-cp",
+            "${OUTPUT}/both-fixed/classes:${OUTPUT}/both-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/both-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/both-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "${OUTPUT}/both-fixed/native-registered-constructor"
+          ],
+          "exit": 0,
+          "metadata_sha256": "d72746f16d72bdaa7625fa54493c64387fbc389dcc5e781da5f0858115a20660",
+          "binary_sha256": "29fa2752413de5f61a2619384747d83c1bd4f950ffc503b9fe78d0e456c422c8"
+        }
+      },
+      "runs": {
+        "hotspot-normal": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/both-fixed/classes:${OUTPUT}/both-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/both-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/both-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/both-fixed/hotspot-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-baseline": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/both-fixed/classes:${OUTPUT}/both-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/both-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/both-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/hotspot-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-bind-only": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/both-fixed/classes:${OUTPUT}/both-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/both-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/both-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/hotspot-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "hotspot-attack": {
+          "command": [
+            "${JAVA_HOME}/bin/java",
+            "-Xmx128m",
+            "-cp",
+            "${OUTPUT}/both-fixed/classes:${OUTPUT}/both-fixed/lib/checker-qual-3.5.0.jar:${OUTPUT}/both-fixed/lib/jackson-annotations-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-core-2.18.3.jar:${OUTPUT}/both-fixed/lib/jackson-databind-2.18.9.jar:${OUTPUT}/both-fixed/lib/postgresql-42.3.2.jar",
+            "investigation.ConnectionChain",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/hotspot-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-normal": {
+          "command": [
+            "${OUTPUT}/both-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/both-fixed/restricted-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-baseline": {
+          "command": [
+            "${OUTPUT}/both-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/restricted-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-bind-only": {
+          "command": [
+            "${OUTPUT}/both-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/restricted-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "restricted-attack": {
+          "command": [
+            "${OUTPUT}/both-fixed/native-restricted",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/restricted-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-normal": {
+          "command": [
+            "${OUTPUT}/both-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "normal",
+            "${FIXTURE}/inputs/normal.json",
+            "${OUTPUT}/both-fixed/registered-constructor-normal",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-baseline": {
+          "command": [
+            "${OUTPUT}/both-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "baseline",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/registered-constructor-baseline",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-bind-only": {
+          "command": [
+            "${OUTPUT}/both-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "bind-only",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/registered-constructor-bind-only",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=false\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        },
+        "registered-constructor-attack": {
+          "command": [
+            "${OUTPUT}/both-fixed/native-registered-constructor",
+            "-Xmx128m",
+            "-XX:MissingRegistrationReportingMode=Throw",
+            "attack",
+            "${FIXTURE}/inputs/probe.json",
+            "${OUTPUT}/both-fixed/registered-constructor-attack",
+            "java.io.FileOutputStream"
+          ],
+          "exit": 0,
+          "output": "DIRECT_CONSTRUCTION=true\nCLASS_LOOKUP=java.io.FileOutputStream\nCONSTRUCTOR_QUERY=public java.io.FileOutputStream(java.lang.String) throws java.io.FileNotFoundException\nPROTECTED_SETTINGS_OVERRIDDEN=false\nAPPROVED_FACTORY=true\nCANARY_BYTES=35\nCANARY_INTACT=true\nFAULT=false\n",
+          "canary_sha256": "46e0c06f7ab052097a3d38f6135ac6c86d160b20817b9632450e720bc53abd3d",
+          "approved_output_sha256": "7a345b32331d39949da99cabf427f987e68da853e66cc4b486e9f1b9ecdeecb8"
+        }
+      }
+    }
+  }
+}

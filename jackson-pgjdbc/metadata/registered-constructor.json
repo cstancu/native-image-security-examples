@@ -1,0 +1,45 @@
+[
+  {
+    "name": "investigation.ConnectionChain$Settings",
+    "allPublicConstructors": true,
+    "allPublicFields": true
+  },
+  {
+    "name": "investigation.ConnectionChain$Request",
+    "allPublicConstructors": true,
+    "allPublicFields": true
+  },
+  {
+    "name": "investigation.ConnectionChain$ExclusionsOnly",
+    "allPublicConstructors": true,
+    "allPublicFields": true
+  },
+  {
+    "name": "investigation.ApprovedSocketFactory",
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": []
+      }
+    ]
+  },
+  {
+    "name": "java.io.FileOutputStream",
+    "queriedMethods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ],
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.lang.String"
+        ]
+      }
+    ]
+  }
+]

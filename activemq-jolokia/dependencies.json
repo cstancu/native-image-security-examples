@@ -1,0 +1,106 @@
+{
+  "affected": [
+    {
+      "groupId": "org.apache.activemq",
+      "artifactId": "activemq-spring",
+      "version": "6.2.2"
+    },
+    {
+      "groupId": "org.springframework",
+      "artifactId": "spring-context",
+      "version": "6.2.16"
+    },
+    {
+      "groupId": "org.jolokia",
+      "artifactId": "jolokia-server-core",
+      "version": "2.5.0"
+    },
+    {
+      "groupId": "org.jolokia",
+      "artifactId": "jolokia-service-jmx",
+      "version": "2.5.0"
+    },
+    {
+      "groupId": "org.jolokia",
+      "artifactId": "jolokia-service-serializer",
+      "version": "2.5.0"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-server",
+      "version": "11.0.26"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-servlet",
+      "version": "11.0.26"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-security",
+      "version": "11.0.26"
+    },
+    {
+      "groupId": "org.slf4j",
+      "artifactId": "slf4j-api",
+      "version": "2.0.17"
+    },
+    {
+      "groupId": "org.slf4j",
+      "artifactId": "slf4j-simple",
+      "version": "2.0.17"
+    }
+  ],
+  "fixed": [
+    {
+      "groupId": "org.apache.activemq",
+      "artifactId": "activemq-spring",
+      "version": "6.2.3"
+    },
+    {
+      "groupId": "org.springframework",
+      "artifactId": "spring-context",
+      "version": "6.2.16"
+    },
+    {
+      "groupId": "org.jolokia",
+      "artifactId": "jolokia-server-core",
+      "version": "2.5.0"
+    },
+    {
+      "groupId": "org.jolokia",
+      "artifactId": "jolokia-service-jmx",
+      "version": "2.5.0"
+    },
+    {
+      "groupId": "org.jolokia",
+      "artifactId": "jolokia-service-serializer",
+      "version": "2.5.0"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-server",
+      "version": "11.0.26"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-servlet",
+      "version": "11.0.26"
+    },
+    {
+      "groupId": "org.eclipse.jetty",
+      "artifactId": "jetty-security",
+      "version": "11.0.26"
+    },
+    {
+      "groupId": "org.slf4j",
+      "artifactId": "slf4j-api",
+      "version": "2.0.17"
+    },
+    {
+      "groupId": "org.slf4j",
+      "artifactId": "slf4j-simple",
+      "version": "2.0.17"
+    }
+  ]
+}

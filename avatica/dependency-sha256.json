@@ -1,0 +1,36 @@
+{
+  "1.21.0": {
+    "avatica-core-1.21.0.jar": "fbf1209e41e948745d359aa7b100348a7830065d395951c00d95417bf79cd040",
+    "avatica-metrics-1.21.0.jar": "21a3f2be40eabe6a7f3c6aebbaf70e38b483979cb1ac1a8072be868bc7b3715a",
+    "commons-codec-1.15.jar": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63",
+    "commons-collections-3.2.2.jar": "eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8",
+    "commons-configuration-1.10.jar": "95d4e6711e88ce78992c82c25bc03c8df9ecf5a357f0de0bec72a26db3399374",
+    "commons-lang-2.6.jar": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c",
+    "commons-logging-1.1.1.jar": "ce6f913cad1f0db3aad70186d65c5bc7ffcc9a99e3fe8e0b137312819f7c362f",
+    "httpclient5-5.1.3.jar": "28c759254f4e35319e078bb6ffea75676608dc12cb243b24fb3c8732522977fe",
+    "httpcore5-5.1.3.jar": "f2bf2f2c7772169c9e30699719667ad30f9b46c4e9d7841907deb2d12d9923fe",
+    "httpcore5-h2-5.1.3.jar": "d0e78ba15aa8ebe77982b660ac4b09a95d6e035dbdbea762577dc1c8e2935807",
+    "jackson-annotations-2.10.0.jar": "77a0846219774a8269bc1b38cc00294908d34e77f8a9da34d97673982f75853d",
+    "jackson-core-2.10.0.jar": "69e7695b1e40834fa1242fc328a4010607911ced3706ab79abc769d451197513",
+    "jackson-databind-2.10.0.jar": "8e6c566c67fc61a96c5dfc4a71d430f2565765778ec9a6ef216c5460a9911b60",
+    "protobuf-java-3.17.1.jar": "9dcfc5c0b38326660d407375757c685dcd5883d67e06ed770bfc7966c12697dc",
+    "slf4j-api-1.7.25.jar": "18c4a0095d5c1da6b817592e767bb23d29dd2f560ad74df75ff3961dbde25b79"
+  },
+  "1.22.0": {
+    "avatica-core-1.22.0.jar": "9cc97d76e7dda1478e417d1e63e877ba17efbf11a87bba3a5f2fdc495ab8da7f",
+    "avatica-metrics-1.22.0.jar": "08930360ed9b984afc6c94bf5a127235443fabf4a2443419db303e2a299945bb",
+    "commons-codec-1.15.jar": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63",
+    "commons-collections-3.2.2.jar": "eeeae917917144a68a741d4c0dff66aa5c5c5fd85593ff217bced3fc8ca783b8",
+    "commons-configuration-1.10.jar": "95d4e6711e88ce78992c82c25bc03c8df9ecf5a357f0de0bec72a26db3399374",
+    "commons-lang-2.6.jar": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c",
+    "commons-logging-1.1.1.jar": "ce6f913cad1f0db3aad70186d65c5bc7ffcc9a99e3fe8e0b137312819f7c362f",
+    "httpclient5-5.1.3.jar": "28c759254f4e35319e078bb6ffea75676608dc12cb243b24fb3c8732522977fe",
+    "httpcore5-5.1.3.jar": "f2bf2f2c7772169c9e30699719667ad30f9b46c4e9d7841907deb2d12d9923fe",
+    "httpcore5-h2-5.1.3.jar": "d0e78ba15aa8ebe77982b660ac4b09a95d6e035dbdbea762577dc1c8e2935807",
+    "jackson-annotations-2.10.0.jar": "77a0846219774a8269bc1b38cc00294908d34e77f8a9da34d97673982f75853d",
+    "jackson-core-2.10.0.jar": "69e7695b1e40834fa1242fc328a4010607911ced3706ab79abc769d451197513",
+    "jackson-databind-2.10.0.jar": "8e6c566c67fc61a96c5dfc4a71d430f2565765778ec9a6ef216c5460a9911b60",
+    "protobuf-java-3.17.1.jar": "9dcfc5c0b38326660d407375757c685dcd5883d67e06ed770bfc7966c12697dc",
+    "slf4j-api-1.7.25.jar": "18c4a0095d5c1da6b817592e767bb23d29dd2f560ad74df75ff3961dbde25b79"
+  }
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "name": "java.lang.ProcessBuilderBeanInfo"
+  },
+  {
+    "name": "java.lang.ProcessBuilderCustomizer"
+  },
+  {
+    "name": "java.lang.ProcessBuilder",
+    "queryAllDeclaredConstructors": true,
+    "queryAllPublicMethods": true,
+    "methods": [
+      {
+        "name": "<init>",
+        "parameterTypes": [
+          "java.util.List"
+        ]
+      },
+      {
+        "name": "start",
+        "parameterTypes": []
+      }
+    ]
+  }
+]
